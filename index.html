@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#050810">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Class of Champions">
-    <meta name="description" content="Class of Champions - Interactive Futuristic Classroom Quiz Arena">
     <title>CLASS OF CHAMPIONS - Interactive Classroom Arena</title>
 
-    <!-- PWA Manifest & Icons untuk GitHub Pages -->
+    <!-- PWA Meta & Manifest Links -->
+    <meta name="theme-color" content="#050810">
+    <meta name="description" content="Game Show Edukasi Futuristik untuk Layar Sentuh Kelas & HP">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Champions">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/svg+xml" href="./icon.svg">
     <link rel="apple-touch-icon" href="./icon.svg">
@@ -67,7 +67,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Subtle HUD Scanline Overlay */
         body::before {
             content: "";
             position: fixed;
@@ -83,20 +82,10 @@
             z-index: 9999;
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #050810;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(0, 240, 255, 0.35);
-            border-radius: 9999px;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #050810; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.35); border-radius: 9999px; }
 
-        /* Futuristic HUD Glass Panel */
         .glass-panel {
             background: linear-gradient(145deg, rgba(14, 22, 40, 0.85), rgba(7, 11, 20, 0.92));
             backdrop-filter: blur(18px);
@@ -105,7 +94,6 @@
             box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
         }
 
-        /* Holographic Quiz Tile */
         .holo-tile {
             position: relative;
             background: linear-gradient(160deg, rgba(16, 26, 48, 0.92) 0%, rgba(7, 11, 20, 0.98) 100%);
@@ -123,22 +111,15 @@
             transform: rotate(25deg);
             transition: left 0.55s ease;
         }
-        .holo-tile:hover::after {
-            left: 130%;
-        }
+        .holo-tile:hover::after { left: 130%; }
         .holo-tile:hover {
             transform: translateY(-4px) scale(1.025);
             border-color: #00F0FF;
             box-shadow: 0 0 28px rgba(0, 240, 255, 0.5), inset 0 0 14px rgba(0, 240, 255, 0.22);
         }
-        .holo-tile:active {
-            transform: scale(0.96);
-        }
+        .holo-tile:active { transform: scale(0.96); }
 
-        /* HUD Corner Brackets */
-        .hud-corners {
-            position: relative;
-        }
+        .hud-corners { position: relative; }
         .hud-corners::before, .hud-corners::after {
             content: "";
             position: absolute;
@@ -148,21 +129,16 @@
             pointer-events: none;
         }
         .hud-corners::before {
-            top: -1px;
-            left: -1px;
-            border-top: 2px solid;
-            border-left: 2px solid;
+            top: -1px; left: -1px;
+            border-top: 2px solid; border-left: 2px solid;
             border-top-left-radius: 14px;
         }
         .hud-corners::after {
-            bottom: -1px;
-            right: -1px;
-            border-bottom: 2px solid;
-            border-right: 2px solid;
+            bottom: -1px; right: -1px;
+            border-bottom: 2px solid; border-right: 2px solid;
             border-bottom-right-radius: 14px;
         }
 
-        /* Pulse animation for timer warning */
         @keyframes pulseDanger {
             0%, 100% { transform: scale(1); text-shadow: 0 0 15px rgba(255, 42, 109, 0.85); }
             50% { transform: scale(1.09); text-shadow: 0 0 32px rgba(255, 42, 109, 1); }
@@ -172,38 +148,26 @@
             color: #FF2A6D !important;
         }
 
-        /* Floating trophy animation */
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-8px); }
         }
-        .animate-float {
-            animation: floatSlow 3s ease-in-out infinite;
-        }
+        .animate-float { animation: floatSlow 3s ease-in-out infinite; }
 
-        /* Modal entrance */
         @keyframes modalZoomIn {
             from { opacity: 0; transform: scale(0.93) translateY(10px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
-        .modal-animate {
-            animation: modalZoomIn 0.26s cubic-bezier(0.16, 1, 0.36, 1) forwards;
-        }
+        .modal-animate { animation: modalZoomIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
-        /* Hologram Reactor Spin */
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        @keyframes spinReverse {
-            from { transform: rotate(360deg); }
-            to { transform: rotate(0deg); }
-        }
-        .animate-spin-slow {
-            animation: spinSlow 24s linear infinite;
-        }
-        .animate-spin-reverse {
-            animation: spinReverse 16s linear infinite;
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        .animate-spin-slow { animation: spinSlow 24s linear infinite; }
+        .animate-spin-reverse { animation: spinReverse 16s linear infinite; }
+
+        .vk-key {
+            user-select: none;
+            touch-action: manipulation;
         }
     </style>
 </head>
@@ -212,7 +176,7 @@
     <!-- =====================================================================
          VIEW 1: CLEAN LOBBY & CONTENDERS SCREEN
     ====================================================================== -->
-    <section id="setup-view" class="min-h-screen flex flex-col justify-between p-3.5 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+    <section id="setup-view" class="min-h-screen flex flex-col justify-between p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
         <!-- Header Setup -->
         <header class="flex flex-wrap items-center justify-between gap-3 pb-4 sm:pb-5 border-b border-cyanElectric/20">
             <div class="flex items-center gap-3 sm:gap-4">
@@ -222,45 +186,45 @@
                 <div>
                     <div class="flex items-center gap-2 mb-0.5">
                         <span class="w-2 h-2 rounded-full bg-cyanElectric animate-ping"></span>
-                        <span class="font-display text-[10px] sm:text-[11px] font-bold tracking-[0.2em] sm:tracking-[0.25em] text-cyanElectric uppercase">SYSTEM READY // ARENA v3.5</span>
+                        <span class="font-display text-[10px] sm:text-[11px] font-bold tracking-[0.22em] text-cyanElectric uppercase">SYSTEM READY // ARENA v3.9</span>
                     </div>
-                    <h1 class="font-display text-xl sm:text-3xl lg:text-4xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-cyanElectric to-goldChamp">
+                    <h1 class="font-display text-xl sm:text-4xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-white via-cyanElectric to-goldChamp">
                         CLASS OF CHAMPIONS
                     </h1>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-end">
-                <button onclick="openSystemSettingsModal()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 sm:px-5 py-3 sm:py-3.5 rounded-2xl bg-cyanElectric/15 hover:bg-cyanElectric/25 border border-cyanElectric text-cyanElectric font-display font-bold text-xs tracking-wider shadow-cyan-glow transition active:scale-95">
+                <button onclick="openSystemSettingsModal()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-3.5 sm:px-5 py-3 rounded-2xl bg-cyanElectric/15 hover:bg-cyanElectric/25 border border-cyanElectric text-cyanElectric font-display font-bold text-xs tracking-wider shadow-cyan-glow transition active:scale-95">
                     <i data-lucide="sliders" class="w-4 h-4"></i>
                     <span>SETTINGS & SOAL</span>
                     <span id="question-count-pill" class="px-2 py-0.5 rounded-full bg-space/90 border border-cyanElectric/50 text-white text-[10px]">25</span>
                 </button>
-                <button onclick="SoundFX.toggleBGM()" class="bgm-toggle-btn flex items-center gap-2 px-3.5 sm:px-4 py-3 sm:py-3.5 rounded-2xl glass-panel hover:border-purple-400 text-purple-300 font-bold transition active:scale-95" title="BGM Arena">
-                    <i data-lucide="radio" class="w-5 h-5 bgm-icon"></i>
+                <button onclick="SoundFX.toggleBGM()" class="bgm-toggle-btn flex items-center justify-center gap-2 px-3.5 py-3 rounded-2xl glass-panel hover:border-purple-400 text-purple-300 font-bold transition active:scale-95">
+                    <i data-lucide="radio" class="w-4 h-4 sm:w-5 sm:h-5 bgm-icon"></i>
                     <span class="bgm-label hidden md:inline font-display text-xs tracking-wider">BGM OFF</span>
                 </button>
-                <button onclick="SoundFX.toggleMute(); SoundFX.playClick();" class="mute-toggle-btn flex items-center gap-2 px-3.5 sm:px-5 py-3 sm:py-3.5 rounded-2xl glass-panel hover:border-cyanElectric text-cyanElectric font-bold transition active:scale-95" title="Sound Effects">
-                    <i data-lucide="volume-2" class="w-5 h-5 mute-icon"></i>
+                <button onclick="SoundFX.toggleMute(); SoundFX.playClick();" class="mute-toggle-btn flex items-center justify-center gap-2 px-3.5 py-3 rounded-2xl glass-panel hover:border-cyanElectric text-cyanElectric font-bold transition active:scale-95">
+                    <i data-lucide="volume-2" class="w-4 h-4 sm:w-5 sm:h-5 mute-icon"></i>
                     <span class="mute-label hidden md:inline font-display text-xs tracking-wider">SFX ON</span>
                 </button>
             </div>
         </header>
 
         <!-- Main Clean Lobby Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 my-5 sm:my-6 flex-1 items-stretch">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 my-4 sm:my-6 flex-1 items-stretch">
             
-            <!-- Left Column: Futuristic Holographic Arena Emblem / Visual (5 Cols) -->
+            <!-- Left Column: Futuristic Holographic Arena Emblem (5 Cols) -->
             <div class="lg:col-span-5 glass-panel hud-corners rounded-3xl p-5 sm:p-8 flex flex-col items-center justify-between text-center relative overflow-hidden">
                 <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,240,255,0.14)_0%,transparent_70%)] pointer-events-none"></div>
 
-                <div class="relative z-10 w-full flex items-center justify-between text-[11px] font-display tracking-widest text-slate-400">
+                <div class="relative z-10 w-full flex items-center justify-between text-[10px] sm:text-[11px] font-display tracking-widest text-slate-400">
                     <span>HOLO-CORE // 01</span>
                     <span id="lobby-source-badge" class="text-emerald-400 font-bold">● 25 SOAL AKTIF</span>
                 </div>
 
                 <!-- Futuristic Vector Hologram Reactor & Champion Trophy -->
-                <div class="relative z-10 my-4 sm:my-6 w-48 h-48 sm:w-64 sm:h-64 flex items-center justify-center">
+                <div class="relative z-10 my-4 sm:my-6 w-44 h-44 sm:w-64 sm:h-64 flex items-center justify-center">
                     <svg class="absolute inset-0 w-full h-full animate-spin-slow text-cyanElectric/45" viewBox="0 0 200 200">
                         <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="18 10 4 10" />
                         <circle cx="100" cy="100" r="82" fill="none" stroke="currentColor" stroke-width="0.75" stroke-opacity="0.5" />
@@ -277,12 +241,12 @@
 
                     <div class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-cyanElectric/25 via-indigo-950/80 to-space border-2 border-cyanElectric shadow-cyan-intense flex flex-col items-center justify-center animate-float">
                         <i data-lucide="trophy" class="w-10 h-10 sm:w-14 sm:h-14 text-goldChamp drop-shadow-[0_0_16px_rgba(255,215,0,0.85)]"></i>
-                        <span class="font-display text-[9px] font-black tracking-[0.25em] text-cyanElectric mt-1.5">ARENA</span>
+                        <span class="font-display text-[8px] sm:text-[9px] font-black tracking-[0.25em] text-cyanElectric mt-1">ARENA</span>
                     </div>
                 </div>
 
                 <div class="relative z-10 w-full">
-                    <div class="font-display text-[11px] sm:text-xs tracking-[0.22em] text-slate-300 uppercase">
+                    <div class="font-display text-[11px] sm:text-xs tracking-[0.25em] text-slate-300 uppercase">
                         ULTIMATE CLASSROOM BATTLE
                     </div>
                 </div>
@@ -291,9 +255,9 @@
             <!-- Right Column: Player / Team Configuration (7 Cols) -->
             <div class="lg:col-span-7 glass-panel hud-corners rounded-3xl p-5 sm:p-7 flex flex-col justify-between">
                 <div>
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 sm:mb-6">
-                        <div class="flex items-center gap-2.5 sm:gap-3">
-                            <div class="p-2.5 rounded-xl bg-goldChamp/15 text-goldChamp border border-goldChamp/30">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                        <div class="flex items-center gap-2.5">
+                            <div class="p-2 rounded-xl bg-goldChamp/15 text-goldChamp border border-goldChamp/30">
                                 <i data-lucide="users" class="w-5 h-5"></i>
                             </div>
                             <h2 class="font-display text-base sm:text-lg font-bold tracking-widest text-white">PILIH MODE PESERTA</h2>
@@ -313,10 +277,7 @@
                     <!-- GROUP MODE SETTINGS -->
                     <div id="group-config-panel" class="space-y-4">
                         <div class="flex items-center justify-between bg-space/80 px-4 py-3 rounded-2xl border border-slate-800">
-                            <div>
-                                <span class="font-display text-xs tracking-wider font-bold text-slate-300 uppercase block">JUMLAH TIM</span>
-                                <span class="font-display text-[10px] text-cyanElectric/75 tracking-wider">1 – 12 TIM</span>
-                            </div>
+                            <span class="font-display text-xs tracking-wider font-bold text-slate-300 uppercase">JUMLAH TIM (1-12)</span>
                             <div class="flex items-center gap-3">
                                 <button onclick="changeTeamCount(-1)" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-cyanElectric/20 hover:text-cyanElectric text-white font-bold text-xl flex items-center justify-center transition active:scale-90">-</button>
                                 <span id="team-count-display" class="font-display text-2xl font-black text-cyanElectric w-8 text-center">4</span>
@@ -324,7 +285,7 @@
                             </div>
                         </div>
 
-                        <div id="team-inputs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[310px] overflow-y-auto pr-1">
+                        <div id="team-inputs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[260px] overflow-y-auto pr-1">
                             <!-- Populated by JS -->
                         </div>
                     </div>
@@ -342,8 +303,8 @@
                                 </button>
                             </div>
                         </div>
-                        <textarea id="indiv-names-textarea" rows="6" placeholder="Ketik nama peserta (1 baris = 1 nama, maks 15)..."
-                            class="w-full bg-space/95 border border-slate-700 focus:border-cyanElectric rounded-2xl p-4 text-base font-semibold text-white placeholder-slate-500 outline-none leading-relaxed">Rafa
+                        <textarea id="indiv-names-textarea" rows="5" placeholder="Ketik nama peserta (1 baris = 1 nama, maks 15)..."
+                            class="w-full bg-space/95 border border-slate-700 focus:border-cyanElectric rounded-2xl p-3.5 text-base font-semibold text-white placeholder-slate-500 outline-none leading-relaxed">Rafa
 Nadia
 Bima
 Zahra
@@ -355,9 +316,9 @@ Kirana</textarea>
                 </div>
 
                 <!-- Launch Arena CTA -->
-                <div class="pt-5 mt-5 border-t border-slate-800/80 flex justify-end">
-                    <button onclick="startArena()" class="w-full flex items-center justify-center gap-3 px-6 sm:px-8 py-4 rounded-2xl bg-gradient-to-r from-cyanElectric via-sky-400 to-goldChamp text-space font-display font-black text-base sm:text-lg tracking-widest shadow-cyan-intense hover:brightness-110 transition active:scale-95">
-                        <i data-lucide="zap" class="w-6 h-6 fill-space"></i>
+                <div class="pt-4 mt-4 border-t border-slate-800/80 flex justify-end">
+                    <button onclick="startArena()" class="w-full flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-cyanElectric via-sky-400 to-goldChamp text-space font-display font-black text-base sm:text-lg tracking-widest shadow-cyan-intense hover:brightness-110 transition active:scale-95">
+                        <i data-lucide="zap" class="w-5 h-5 sm:w-6 sm:h-6 fill-space"></i>
                         <span>ENTER THE ARENA</span>
                     </button>
                 </div>
@@ -368,13 +329,13 @@ Kirana</textarea>
     <!-- =====================================================================
          SETTINGS MODAL (DATA CORE, GEMINI AI GENERATOR & FILTER ARENA)
     ====================================================================== -->
-    <div id="system-settings-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-space/92 backdrop-blur-xl p-3.5 sm:p-4 overflow-y-auto">
-        <div class="glass-panel hud-corners rounded-3xl p-5 sm:p-7 max-w-2xl w-full border-2 border-cyanElectric/80 shadow-cyan-intense modal-animate space-y-5 sm:space-y-6 my-auto">
+    <div id="system-settings-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-space/92 backdrop-blur-xl p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-panel hud-corners rounded-3xl p-5 sm:p-7 max-w-2xl w-full border-2 border-cyanElectric/80 shadow-cyan-intense modal-animate space-y-5">
             <!-- Header -->
             <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-cyanElectric/15 border border-cyanElectric/40 flex items-center justify-center text-cyanElectric">
-                        <i data-lucide="sliders" class="w-6 h-6"></i>
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-cyanElectric/15 border border-cyanElectric/40 flex items-center justify-center text-cyanElectric">
+                        <i data-lucide="sliders" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                     </div>
                     <div>
                         <span class="font-display text-[10px] tracking-[0.22em] text-cyanElectric uppercase block">ARENA CONFIGURATION</span>
@@ -388,26 +349,26 @@ Kirana</textarea>
 
             <!-- Section 1: Data Core -->
             <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2 text-cyanElectric font-display text-xs font-bold tracking-widest uppercase">
-                        <i data-lucide="database" class="w-4 h-4 shrink-0"></i>
+                        <i data-lucide="database" class="w-4 h-4"></i>
                         <span>1. SUMBER BANK SOAL</span>
                     </div>
-                    <span id="settings-question-count-pill" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-display text-xs font-bold shrink-0">
+                    <span id="settings-question-count-pill" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/50 text-emerald-300 font-display text-xs font-bold">
                         25 SOAL
                     </span>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2 sm:gap-3">
-                    <button id="sync-sheets-btn" onclick="syncGoogleSheets()" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-3.5 px-2 sm:px-3 rounded-2xl bg-cyanElectric/15 hover:bg-cyanElectric/25 border border-cyanElectric text-cyanElectric font-display font-bold text-[11px] sm:text-xs tracking-wider transition active:scale-95">
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                    <button id="sync-sheets-btn" onclick="syncGoogleSheets()" class="flex items-center justify-center gap-1.5 sm:gap-2 py-3.5 px-2 sm:px-3 rounded-2xl bg-cyanElectric/15 hover:bg-cyanElectric/25 border border-cyanElectric text-cyanElectric font-display font-bold text-[11px] sm:text-xs tracking-wider transition active:scale-95">
                         <i data-lucide="refresh-cw" class="w-4 h-4" id="sync-icon"></i>
                         <span>SHEETS</span>
                     </button>
-                    <button onclick="openAiGeneratorModal()" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-3.5 px-2 sm:px-3 rounded-2xl bg-gradient-to-r from-purple-600/35 to-cyanElectric/25 hover:brightness-125 border border-purple-400 text-purple-200 font-display font-bold text-[11px] sm:text-xs tracking-wider shadow-[0_0_15px_rgba(176,38,255,0.25)] transition active:scale-95">
+                    <button onclick="openAiGeneratorModal()" class="flex items-center justify-center gap-1.5 sm:gap-2 py-3.5 px-2 sm:px-3 rounded-2xl bg-gradient-to-r from-purple-600/35 to-cyanElectric/25 hover:brightness-125 border border-purple-400 text-purple-200 font-display font-bold text-[11px] sm:text-xs tracking-wider shadow-[0_0_15px_rgba(176,38,255,0.25)] transition active:scale-95">
                         <i data-lucide="wand-2" class="w-4 h-4 text-purple-300"></i>
                         <span>GEMINI AI</span>
                     </button>
-                    <button onclick="loadEmbeddedQuestions(true)" class="flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-2 py-3.5 px-2 sm:px-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-white font-display font-bold text-[11px] sm:text-xs tracking-wider transition active:scale-95">
+                    <button onclick="loadEmbeddedQuestions(true)" class="flex items-center justify-center gap-1.5 sm:gap-2 py-3.5 px-2 sm:px-3 rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600 text-white font-display font-bold text-[11px] sm:text-xs tracking-wider transition active:scale-95">
                         <i data-lucide="sparkles" class="w-4 h-4 text-goldChamp"></i>
                         <span>OFFLINE</span>
                     </button>
@@ -447,10 +408,10 @@ Kirana</textarea>
     <!-- =====================================================================
          VIEW 2: MAIN ARENA (JEOPARDY x CLASH OF CHAMPIONS BOARD)
     ====================================================================== -->
-    <section id="arena-view" class="hidden min-h-screen flex-col p-3 sm:p-5 gap-3.5 sm:gap-4">
+    <section id="arena-view" class="hidden min-h-screen flex-col p-3 sm:p-5 gap-3 sm:gap-4">
         
         <!-- Top Bar -->
-        <header class="glass-panel rounded-2xl px-3.5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <header class="glass-panel rounded-2xl px-3.5 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyanElectric to-indigo-600 flex items-center justify-center text-space shadow-cyan-glow shrink-0">
                     <i data-lucide="trophy" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]"></i>
@@ -464,48 +425,48 @@ Kirana</textarea>
             </div>
 
             <!-- Action Controls for Teacher -->
-            <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 w-full sm:w-auto justify-end">
-                <button onclick="confirmResetArena()" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-display font-bold text-xs tracking-wider transition active:scale-95" title="Reset Papan & Skor">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+                <button onclick="confirmResetArena()" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-display font-bold text-xs tracking-wider transition active:scale-95" title="Reset Papan & Skor">
                     <i data-lucide="rotate-ccw" class="w-4 h-4 text-cyanElectric"></i>
                     <span class="hidden sm:inline">RESET</span>
                 </button>
 
-                <button onclick="backToSetup()" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-display font-bold text-xs tracking-wider transition active:scale-95" title="Pengaturan Soal & Tim">
+                <button onclick="backToSetup()" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-display font-bold text-xs tracking-wider transition active:scale-95" title="Pengaturan Soal & Tim">
                     <i data-lucide="settings" class="w-4 h-4 text-cyanElectric"></i>
                     <span class="hidden sm:inline">SETUP</span>
                 </button>
 
-                <button onclick="SoundFX.toggleBGM()" class="bgm-toggle-btn flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-purple-500/40 text-purple-300 font-display font-bold text-xs tracking-wider transition active:scale-95" title="Musik Latar Arena">
+                <button onclick="SoundFX.toggleBGM()" class="bgm-toggle-btn flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-purple-500/40 text-purple-300 font-display font-bold text-xs tracking-wider transition active:scale-95" title="Musik Latar Arena">
                     <i data-lucide="radio" class="w-4 h-4 bgm-icon"></i>
                     <span class="bgm-label hidden md:inline">BGM OFF</span>
                 </button>
 
-                <button onclick="SoundFX.toggleMute(); SoundFX.playClick();" class="mute-toggle-btn flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyanElectric/40 text-cyanElectric font-display font-bold text-xs tracking-wider transition active:scale-95">
+                <button onclick="SoundFX.toggleMute(); SoundFX.playClick();" class="mute-toggle-btn flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-cyanElectric/40 text-cyanElectric font-display font-bold text-xs tracking-wider transition active:scale-95">
                     <i data-lucide="volume-2" class="w-4 h-4 mute-icon"></i>
                     <span class="mute-label hidden md:inline">SFX ON</span>
                 </button>
 
-                <button onclick="confirmFinishGame()" class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-goldChamp text-space font-display font-black text-xs tracking-wider shadow-gold-glow hover:brightness-110 transition active:scale-95">
+                <button onclick="confirmFinishGame()" class="flex items-center gap-1.5 px-3.5 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-goldChamp text-space font-display font-black text-xs tracking-wider shadow-gold-glow hover:brightness-110 transition active:scale-95">
                     <i data-lucide="crown" class="w-4 h-4 fill-space"></i>
-                    <span>PODIUM</span>
+                    <span>FINAL PODIUM</span>
                 </button>
             </div>
         </header>
 
-        <!-- Main Workspace: Quiz Board (Left/Center) + Live Leaderboard (Right) -->
+        <!-- Main Workspace: Quiz Board + Live Leaderboard -->
         <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
             
-            <!-- QUIZ BOARD MATRIX (8 or 9 cols) -->
+            <!-- QUIZ BOARD MATRIX -->
             <div class="lg:col-span-8 xl:col-span-9 glass-panel hud-corners rounded-3xl p-3.5 sm:p-5 flex flex-col overflow-hidden">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full bg-cyanElectric animate-ping"></span>
-                        <h2 class="font-display text-xs sm:text-sm font-bold tracking-[0.18em] text-cyanElectric uppercase">MATRIX CHALLENGE</h2>
+                        <h2 class="font-display text-xs sm:text-sm font-bold tracking-[0.2em] text-cyanElectric uppercase">MATRIX CHALLENGE</h2>
                     </div>
                     <div class="flex items-center gap-2 sm:gap-3 text-xs text-slate-400">
                         <span class="flex items-center gap-1 font-display text-[10px] sm:text-[11px]"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500/40 border border-purple-400 inline-block"></span> MEMORY</span>
                         <span class="flex items-center gap-1 font-display text-[10px] sm:text-[11px]"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/40 border border-goldChamp inline-block"></span> BIDDING</span>
-                        <span id="board-progress-text" class="font-display text-white font-bold px-2.5 py-0.5 rounded-lg bg-slate-800/80 border border-slate-700 text-[11px]">0 / 25</span>
+                        <span id="board-progress-text" class="font-display text-white font-bold ml-1 px-2.5 py-0.5 rounded-lg bg-slate-800/80 border border-slate-700">0 / 25</span>
                     </div>
                 </div>
 
@@ -515,7 +476,7 @@ Kirana</textarea>
                 </div>
             </div>
 
-            <!-- LIVE LEADERBOARD SIDEBAR (4 or 3 cols) -->
+            <!-- LIVE LEADERBOARD SIDEBAR -->
             <aside class="lg:col-span-4 xl:col-span-3 glass-panel hud-corners rounded-3xl p-4 sm:p-5 flex flex-col">
                 <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-800">
                     <div class="flex items-center gap-2">
@@ -536,31 +497,31 @@ Kirana</textarea>
     <!-- =====================================================================
          VIEW 3: QUESTION MODAL (BIDDING -> MEMORY -> QUESTION -> SCORING)
     ====================================================================== -->
-    <div id="question-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-space/95 backdrop-blur-xl p-3 sm:p-6 overflow-y-auto">
-        <div class="glass-panel rounded-3xl w-full max-w-5xl border-2 border-cyanElectric shadow-cyan-intense overflow-hidden flex flex-col max-h-[94vh] modal-animate">
+    <div id="question-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-space/95 backdrop-blur-xl p-2.5 sm:p-6 overflow-y-auto">
+        <div class="glass-panel rounded-3xl w-full max-w-5xl border-2 border-cyanElectric shadow-cyan-intense overflow-hidden flex flex-col max-h-[95vh] modal-animate">
             
             <!-- Modal Top Header -->
-            <div class="bg-slate-900/90 px-4 sm:px-8 py-3.5 sm:py-4 border-b border-cyanElectric/30 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="bg-slate-900/90 px-4 sm:px-8 py-3.5 border-b border-cyanElectric/30 flex flex-wrap items-center justify-between gap-2.5">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span id="modal-subject-badge" class="px-3 py-1 rounded-xl bg-cyanElectric/20 border border-cyanElectric text-cyanElectric font-display font-bold text-[11px] sm:text-sm tracking-wider uppercase">
+                    <span id="modal-subject-badge" class="px-3 py-1 rounded-xl bg-cyanElectric/20 border border-cyanElectric text-cyanElectric font-display font-bold text-xs sm:text-sm tracking-wider uppercase">
                         MATEMATIKA
                     </span>
-                    <span id="modal-round-badge" class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-600 text-slate-200 font-display font-semibold text-[11px] sm:text-sm">
+                    <span id="modal-round-badge" class="px-3 py-1 rounded-xl bg-slate-800 border border-slate-600 text-slate-200 font-display font-semibold text-xs sm:text-sm">
                         Logic & Math
                     </span>
-                    <span id="modal-type-badge" class="px-3 py-1 rounded-xl bg-purple-500/20 border border-purple-400 text-purple-300 font-display font-bold text-[11px] sm:text-sm">
+                    <span id="modal-type-badge" class="px-3 py-1 rounded-xl bg-purple-500/20 border border-purple-400 text-purple-300 font-display font-bold text-xs sm:text-sm">
                         Pilihan Ganda
                     </span>
                 </div>
 
-                <div class="flex items-center gap-3 ml-auto">
-                    <div class="flex items-center gap-1.5 bg-goldChamp/15 border border-goldChamp/50 px-3 sm:px-4 py-1.5 rounded-xl">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2 bg-goldChamp/15 border border-goldChamp/50 px-3.5 py-1.5 rounded-xl">
                         <i data-lucide="zap" class="w-4 h-4 sm:w-5 sm:h-5 text-goldChamp fill-goldChamp"></i>
-                        <span id="modal-points-display" class="font-display font-black text-base sm:text-2xl text-goldChamp">300 POIN</span>
+                        <span id="modal-points-display" class="font-display font-black text-lg sm:text-2xl text-goldChamp">300 POIN</span>
                     </div>
 
-                    <button onclick="closeQuestionModal()" class="p-2 sm:p-2.5 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 transition" title="Tutup Soal Tanpa Skor">
-                        <i data-lucide="x" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                    <button onclick="closeQuestionModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 transition" title="Tutup Soal Tanpa Skor">
+                        <i data-lucide="x" class="w-6 h-6"></i>
                     </button>
                 </div>
             </div>
@@ -573,21 +534,21 @@ Kirana</textarea>
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-goldChamp/20 border-2 border-goldChamp flex items-center justify-center text-goldChamp shadow-gold-glow mb-4 animate-float">
                         <i data-lucide="coins" class="w-8 h-8 sm:w-10 sm:h-10"></i>
                     </div>
-                    <h3 class="font-display text-xl sm:text-4xl font-black text-goldChamp tracking-wide mb-2">FINAL GAMBLE / TARUHAN POIN!</h3>
+                    <h3 class="font-display text-xl sm:text-4xl font-black text-goldChamp tracking-wide mb-2">FINAL GAMBLE // TARUHAN POIN!</h3>
                     <p class="text-slate-300 text-sm sm:text-lg max-w-2xl mb-5">
-                        Tentukan penantang dan jumlah poin yang dipertaruhkan. Benar bertambah, salah berkurang!
+                        Pilih penantang dan tentukan poin taruhan. Benar poin bertambah, salah poin berkurang!
                     </p>
 
                     <div class="w-full max-w-xl bg-space/80 border border-slate-700 rounded-3xl p-5 sm:p-6 space-y-5 text-left">
                         <div>
                             <label class="block text-xs font-display tracking-wider text-cyanElectric uppercase mb-2">1. Pilih Tim / Peserta Penantang:</label>
-                            <select id="bidding-player-select" onchange="updateBiddingSliderMax()" class="w-full bg-slate-900 border border-slate-600 focus:border-goldChamp rounded-2xl px-4 py-3 text-base sm:text-lg font-bold text-white outline-none">
+                            <select id="bidding-player-select" onchange="updateBiddingSliderMax()" class="w-full bg-slate-900 border border-slate-600 focus:border-goldChamp rounded-2xl px-4 py-3.5 text-base sm:text-lg font-bold text-white outline-none">
                             </select>
                         </div>
 
                         <div>
                             <div class="flex justify-between items-center mb-2">
-                                <label class="text-xs font-display tracking-wider text-cyanElectric uppercase">2. Jumlah Taruhan:</label>
+                                <label class="text-xs font-display tracking-wider text-cyanElectric uppercase">2. Jumlah Poin Taruhan:</label>
                                 <span id="bidding-amount-label" class="font-display text-xl sm:text-3xl font-black text-goldChamp">100 POIN</span>
                             </div>
                             <input id="bidding-slider" type="range" min="100" max="500" step="50" value="100" oninput="onBiddingSliderChange()"
@@ -599,7 +560,7 @@ Kirana</textarea>
                         </div>
                     </div>
 
-                    <button onclick="confirmBiddingAndProceed()" class="mt-6 w-full sm:w-auto px-8 sm:px-10 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-goldChamp text-space font-display font-black text-base sm:text-lg tracking-wider shadow-gold-glow hover:brightness-110 transition active:scale-95">
+                    <button onclick="confirmBiddingAndProceed()" class="mt-6 px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-goldChamp text-space font-display font-black text-base sm:text-lg tracking-wider shadow-gold-glow hover:brightness-110 transition active:scale-95">
                         KUNCI TARUHAN & BUKA SOAL
                     </button>
                 </div>
@@ -611,38 +572,37 @@ Kirana</textarea>
                         <span>MEMORY BLITZ — HAFALKAN DALAM 12 DETIK!</span>
                     </div>
 
-                    <div class="mb-4 sm:mb-5">
+                    <div class="mb-4">
                         <span id="memory-countdown" class="font-display text-5xl sm:text-6xl font-black text-cyanElectric drop-shadow-[0_0_15px_rgba(0,240,255,0.8)]">12</span>
                         <span class="font-display text-base sm:text-lg text-slate-400 ml-1">DETIK</span>
                     </div>
 
                     <div class="w-full max-w-3xl bg-gradient-to-b from-slate-900 to-space border-2 border-purple-400/70 rounded-3xl p-5 sm:p-10 shadow-[0_0_30px_rgba(176,38,255,0.25)]">
-                        <p id="memory-content-text" class="text-xl sm:text-4xl font-extrabold text-white leading-relaxed tracking-wide">
-                        </p>
+                        <p id="memory-content-text" class="text-xl sm:text-4xl font-extrabold text-white leading-relaxed tracking-wide"></p>
                     </div>
 
-                    <button onclick="skipMemoryPhase()" class="mt-5 px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm transition">
+                    <button onclick="skipMemoryPhase()" class="mt-6 px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm transition">
                         Lewati Hafalan & Langsung Ke Soal →
                     </button>
                 </div>
 
                 <!-- PHASE C: STANDARD QUESTION & OPTIONS SCREEN -->
-                <div id="phase-question" class="hidden flex-col gap-4 sm:gap-6">
+                <div id="phase-question" class="hidden flex-col gap-5">
                     
                     <!-- Timer Bar -->
-                    <div class="flex items-center justify-between gap-3 bg-space/70 border border-slate-800 rounded-2xl p-3 sm:p-4">
-                        <div class="flex items-center gap-2">
-                            <button id="timer-toggle-btn" onclick="toggleQuestionTimer()" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-cyanElectric/20 hover:bg-cyanElectric/30 border border-cyanElectric text-cyanElectric font-bold text-xs sm:text-sm transition active:scale-95">
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-space/70 border border-slate-800 rounded-2xl p-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <button id="timer-toggle-btn" onclick="toggleQuestionTimer()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyanElectric/20 hover:bg-cyanElectric/30 border border-cyanElectric text-cyanElectric font-bold text-xs sm:text-sm transition active:scale-95">
                                 <i id="timer-toggle-icon" data-lucide="pause" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                                <span id="timer-toggle-text">Pause</span>
+                                <span id="timer-toggle-text">Pause Timer</span>
                             </button>
-                            <button onclick="resetQuestionTimer()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Ulang Timer 30 Detik">
+                            <button onclick="resetQuestionTimer()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Ulang Timer 30 Detik">
                                 <i data-lucide="rotate-ccw" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                             </button>
                         </div>
 
-                        <div class="flex items-center gap-2 sm:gap-3">
-                            <span class="hidden sm:inline text-xs font-display text-slate-400 uppercase tracking-wider">Sisa Waktu:</span>
+                        <div class="flex items-center gap-2.5 ml-auto">
+                            <span class="text-xs font-display text-slate-400 uppercase tracking-wider">Waktu:</span>
                             <div id="question-timer-display" class="font-display text-2xl sm:text-4xl font-black text-cyanElectric w-20 text-right">
                                 00:30
                             </div>
@@ -651,138 +611,129 @@ Kirana</textarea>
 
                     <!-- Pertanyaan Utama -->
                     <div class="bg-slate-900/60 border border-slate-700/80 rounded-3xl p-5 sm:p-8">
-                        <p id="question-text" class="text-lg sm:text-3xl font-bold text-white leading-snug">
-                        </p>
-                    </div>
-
-                    <!-- Input Jawaban Manual & Virtual Keyboard (Khusus Tipe_Soal === 'Isian') -->
-                    <div id="isian-input-panel" class="hidden flex-col gap-3.5 bg-space/90 border-2 border-cyanElectric/50 rounded-3xl p-4 sm:p-5">
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                            <div class="relative flex-1">
-                                <input id="isian-answer-input" type="text" placeholder="Ketik jawabanmu di sini..." autocomplete="off"
-                                    onkeydown="if(event.key==='Enter') checkIsianAnswer()"
-                                    class="w-full bg-slate-900 border-2 border-slate-700 focus:border-cyanElectric rounded-2xl px-4 py-3.5 text-lg sm:text-2xl font-display font-bold text-white placeholder-slate-500 outline-none tracking-wide">
-                            </div>
-                            <button id="isian-submit-btn" onclick="checkIsianAnswer()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyanElectric text-space font-display font-black text-sm sm:text-base tracking-wider shadow-cyan-glow hover:brightness-110 transition active:scale-95 shrink-0">
-                                CEK JAWABAN
-                            </button>
-                        </div>
-
-                        <!-- Feedback Langsung Hasil Input -->
-                        <div id="isian-feedback-banner" class="hidden rounded-2xl px-4 py-3 font-bold text-sm sm:text-base flex items-center gap-2.5">
-                        </div>
-
-                        <!-- On-Screen Touch Keyboard (Agar nyaman di TV Touchscreen) -->
-                        <div id="virtual-keyboard" class="pt-2 border-t border-slate-800/90 space-y-1.5 select-none">
-                            <!-- Baris Angka -->
-                            <div class="grid grid-cols-10 gap-1 sm:gap-1.5">
-                                <button type="button" onclick="vkPress('1')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800/90 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">1</button>
-                                <button type="button" onclick="vkPress('2')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800/90 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">2</button>
-                                <button type="button" onclick="vkPress('3')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800/90 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">3</button>
-                                <button type="button" onclick="vkPress('4')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800/90 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">4</button>
-                                <button type="button" onclick="vkPress('5')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800/90 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">5</button>
-                                <button type="button" onclick="vkPress('6')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800/90 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">6</button>
-                                <button type="button" onclick="vkPress('7')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800/90 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">7</button>
-                                <button type="button" onclick="vkPress('8')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800/90 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">8</button>
-                                <button type="button" onclick="vkPress('9')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800/90 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">9</button>
-                                <button type="button" onclick="vkPress('0')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800/90 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">0</button>
-                            </div>
-                            <!-- QWERTY Row 1 -->
-                            <div class="grid grid-cols-10 gap-1 sm:gap-1.5">
-                                <button type="button" onclick="vkPress('Q')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">Q</button>
-                                <button type="button" onclick="vkPress('W')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">W</button>
-                                <button type="button" onclick="vkPress('E')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">E</button>
-                                <button type="button" onclick="vkPress('R')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">R</button>
-                                <button type="button" onclick="vkPress('T')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">T</button>
-                                <button type="button" onclick="vkPress('Y')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">Y</button>
-                                <button type="button" onclick="vkPress('U')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">U</button>
-                                <button type="button" onclick="vkPress('I')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">I</button>
-                                <button type="button" onclick="vkPress('O')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">O</button>
-                                <button type="button" onclick="vkPress('P')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">P</button>
-                            </div>
-                            <!-- QWERTY Row 2 -->
-                            <div class="grid grid-cols-9 gap-1 sm:gap-1.5 px-3 sm:px-6">
-                                <button type="button" onclick="vkPress('A')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">A</button>
-                                <button type="button" onclick="vkPress('S')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">S</button>
-                                <button type="button" onclick="vkPress('D')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">D</button>
-                                <button type="button" onclick="vkPress('F')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">F</button>
-                                <button type="button" onclick="vkPress('G')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">G</button>
-                                <button type="button" onclick="vkPress('H')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">H</button>
-                                <button type="button" onclick="vkPress('J')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">J</button>
-                                <button type="button" onclick="vkPress('K')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">K</button>
-                                <button type="button" onclick="vkPress('L')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">L</button>
-                            </div>
-                            <!-- QWERTY Row 3 + Controls -->
-                            <div class="grid grid-cols-10 gap-1 sm:gap-1.5">
-                                <button type="button" onclick="vkClear()" class="col-span-2 py-2.5 sm:py-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/50 text-rose-300 font-display font-bold text-xs active:scale-90">CLEAR</button>
-                                <button type="button" onclick="vkPress('Z')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">Z</button>
-                                <button type="button" onclick="vkPress('X')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">X</button>
-                                <button type="button" onclick="vkPress('C')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">C</button>
-                                <button type="button" onclick="vkPress('V')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">V</button>
-                                <button type="button" onclick="vkPress('B')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">B</button>
-                                <button type="button" onclick="vkPress('N')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">N</button>
-                                <button type="button" onclick="vkPress('M')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-bold text-sm sm:text-base active:scale-90">M</button>
-                                <button type="button" onclick="vkBackspace()" class="py-2.5 sm:py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-500/50 text-amber-300 font-bold text-sm active:scale-90 flex items-center justify-center" title="Hapus">⌫</button>
-                            </div>
-                            <!-- Spacebar -->
-                            <div class="grid grid-cols-10 gap-1 sm:gap-1.5 pt-0.5">
-                                <button type="button" onclick="vkPress('-')" class="col-span-2 py-2.5 rounded-xl bg-slate-800 hover:bg-cyanElectric/20 border border-slate-700 text-slate-300 font-bold text-sm active:scale-90">-</button>
-                                <button type="button" onclick="vkPress(' ')" class="col-span-6 py-2.5 rounded-xl bg-slate-800 hover:bg-cyanElectric/20 border border-slate-700 text-slate-300 font-display font-bold text-xs tracking-widest active:scale-90">SPASI</button>
-                                <button type="button" onclick="vkPress(',')" class="col-span-2 py-2.5 rounded-xl bg-slate-800 hover:bg-cyanElectric/20 border border-slate-700 text-slate-300 font-bold text-sm active:scale-90">,</button>
-                            </div>
-                        </div>
+                        <p id="question-text" class="text-lg sm:text-3xl font-bold text-white leading-snug"></p>
                     </div>
 
                     <!-- Opsi Jawaban A / B / C / D -->
-                    <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                    <div id="options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
                         <button onclick="selectAnswerOption('A')" id="opt-btn-A" class="option-btn flex items-center gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/90 hover:bg-cyanElectric/15 border-2 border-slate-700 hover:border-cyanElectric text-left transition active:scale-[0.99]">
-                            <span class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-cyanElectric/20 border border-cyanElectric text-cyanElectric font-display font-black text-lg sm:text-xl flex items-center justify-center shrink-0">A</span>
+                            <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyanElectric/20 border border-cyanElectric text-cyanElectric font-display font-black text-lg sm:text-xl flex items-center justify-center shrink-0">A</span>
                             <span id="opt-text-A" class="text-base sm:text-xl font-bold text-white">Opsi A</span>
                         </button>
 
                         <button onclick="selectAnswerOption('B')" id="opt-btn-B" class="option-btn flex items-center gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/90 hover:bg-cyanElectric/15 border-2 border-slate-700 hover:border-cyanElectric text-left transition active:scale-[0.99]">
-                            <span class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-cyanElectric/20 border border-cyanElectric text-cyanElectric font-display font-black text-lg sm:text-xl flex items-center justify-center shrink-0">B</span>
+                            <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyanElectric/20 border border-cyanElectric text-cyanElectric font-display font-black text-lg sm:text-xl flex items-center justify-center shrink-0">B</span>
                             <span id="opt-text-B" class="text-base sm:text-xl font-bold text-white">Opsi B</span>
                         </button>
 
                         <button onclick="selectAnswerOption('C')" id="opt-btn-C" class="option-btn flex items-center gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/90 hover:bg-cyanElectric/15 border-2 border-slate-700 hover:border-cyanElectric text-left transition active:scale-[0.99]">
-                            <span class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-cyanElectric/20 border border-cyanElectric text-cyanElectric font-display font-black text-lg sm:text-xl flex items-center justify-center shrink-0">C</span>
+                            <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyanElectric/20 border border-cyanElectric text-cyanElectric font-display font-black text-lg sm:text-xl flex items-center justify-center shrink-0">C</span>
                             <span id="opt-text-C" class="text-base sm:text-xl font-bold text-white">Opsi C</span>
                         </button>
 
                         <button onclick="selectAnswerOption('D')" id="opt-btn-D" class="option-btn flex items-center gap-3.5 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-slate-900/90 hover:bg-cyanElectric/15 border-2 border-slate-700 hover:border-cyanElectric text-left transition active:scale-[0.99]">
-                            <span class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-cyanElectric/20 border border-cyanElectric text-cyanElectric font-display font-black text-lg sm:text-xl flex items-center justify-center shrink-0">D</span>
+                            <span class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-cyanElectric/20 border border-cyanElectric text-cyanElectric font-display font-black text-lg sm:text-xl flex items-center justify-center shrink-0">D</span>
                             <span id="opt-text-D" class="text-base sm:text-xl font-bold text-white">Opsi D</span>
                         </button>
                     </div>
 
+                    <!-- INTERACTIVE ON-SCREEN INPUT & TOUCH KEYBOARD FOR 'ISIAN' -->
+                    <div id="isian-input-container" class="hidden space-y-3 bg-space/90 border-2 border-cyanElectric/50 rounded-3xl p-4 sm:p-5">
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input id="isian-answer-input" type="text" placeholder="Ketik jawaban di sini atau gunakan tombol layar..."
+                                onkeydown="if(event.key === 'Enter') submitIsianAnswer()"
+                                class="flex-1 bg-slate-900 border-2 border-slate-700 focus:border-cyanElectric rounded-2xl px-4 py-3.5 text-lg sm:text-2xl font-display font-bold text-cyanElectric placeholder-slate-500 outline-none">
+                            <button onclick="submitIsianAnswer()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-cyanElectric text-space font-display font-black text-sm sm:text-base tracking-wider shadow-cyan-glow hover:brightness-110 transition active:scale-95 shrink-0">
+                                CEK JAWABAN
+                            </button>
+                        </div>
+
+                        <!-- On-Screen Touch Keyboard (TV Touchscreen Friendly) -->
+                        <div id="virtual-keyboard" class="space-y-1.5 pt-2 select-none">
+                            <!-- Row 1: Numbers -->
+                            <div class="grid grid-cols-10 gap-1 sm:gap-1.5">
+                                <button type="button" onclick="vkPress('1')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">1</button>
+                                <button type="button" onclick="vkPress('2')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">2</button>
+                                <button type="button" onclick="vkPress('3')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">3</button>
+                                <button type="button" onclick="vkPress('4')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">4</button>
+                                <button type="button" onclick="vkPress('5')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">5</button>
+                                <button type="button" onclick="vkPress('6')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">6</button>
+                                <button type="button" onclick="vkPress('7')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">7</button>
+                                <button type="button" onclick="vkPress('8')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">8</button>
+                                <button type="button" onclick="vkPress('9')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">9</button>
+                                <button type="button" onclick="vkPress('0')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-800 hover:bg-cyanElectric/25 border border-slate-700 text-cyanElectric font-display font-bold text-sm sm:text-base active:scale-90">0</button>
+                            </div>
+                            <!-- Row 2: QWERTY -->
+                            <div class="grid grid-cols-10 gap-1 sm:gap-1.5">
+                                <button type="button" onclick="vkPress('Q')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">Q</button>
+                                <button type="button" onclick="vkPress('W')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">W</button>
+                                <button type="button" onclick="vkPress('E')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">E</button>
+                                <button type="button" onclick="vkPress('R')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">R</button>
+                                <button type="button" onclick="vkPress('T')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">T</button>
+                                <button type="button" onclick="vkPress('Y')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">Y</button>
+                                <button type="button" onclick="vkPress('U')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">U</button>
+                                <button type="button" onclick="vkPress('I')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">I</button>
+                                <button type="button" onclick="vkPress('O')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">O</button>
+                                <button type="button" onclick="vkPress('P')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">P</button>
+                            </div>
+                            <!-- Row 3: ASDFGHJKL -->
+                            <div class="grid grid-cols-9 gap-1 sm:gap-1.5 px-3 sm:px-6">
+                                <button type="button" onclick="vkPress('A')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">A</button>
+                                <button type="button" onclick="vkPress('S')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">S</button>
+                                <button type="button" onclick="vkPress('D')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">D</button>
+                                <button type="button" onclick="vkPress('F')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">F</button>
+                                <button type="button" onclick="vkPress('G')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">G</button>
+                                <button type="button" onclick="vkPress('H')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">H</button>
+                                <button type="button" onclick="vkPress('J')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">J</button>
+                                <button type="button" onclick="vkPress('K')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">K</button>
+                                <button type="button" onclick="vkPress('L')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">L</button>
+                            </div>
+                            <!-- Row 4: ZXCVBNM + Backspace -->
+                            <div class="grid grid-cols-9 gap-1 sm:gap-1.5">
+                                <button type="button" onclick="vkPress('Z')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">Z</button>
+                                <button type="button" onclick="vkPress('X')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">X</button>
+                                <button type="button" onclick="vkPress('C')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">C</button>
+                                <button type="button" onclick="vkPress('V')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">V</button>
+                                <button type="button" onclick="vkPress('B')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">B</button>
+                                <button type="button" onclick="vkPress('N')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">N</button>
+                                <button type="button" onclick="vkPress('M')" class="vk-key py-2.5 sm:py-3 rounded-xl bg-slate-900 hover:bg-cyanElectric/20 border border-slate-700 text-white font-display font-bold text-sm sm:text-base active:scale-90">M</button>
+                                <button type="button" onclick="vkBackspace()" class="col-span-2 py-2.5 sm:py-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/60 text-rose-300 font-display font-bold text-xs sm:text-sm flex items-center justify-center gap-1 active:scale-90">
+                                    <i data-lucide="delete" class="w-4 h-4"></i>
+                                    <span>HAPUS</span>
+                                </button>
+                            </div>
+                            <!-- Row 5: Clear & Space -->
+                            <div class="grid grid-cols-4 gap-1.5 pt-0.5">
+                                <button type="button" onclick="vkClear()" class="py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 font-display font-bold text-xs active:scale-95">CLEAR</button>
+                                <button type="button" onclick="vkPress(' ')" class="col-span-3 py-2.5 rounded-xl bg-slate-800 hover:bg-cyanElectric/20 border border-slate-700 text-slate-200 font-display font-bold text-xs tracking-widest active:scale-95">SPASI</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Reveal Answer & Explanation Button -->
                     <div id="reveal-action-bar" class="flex justify-center pt-1">
-                        <button onclick="revealAnswerAndExplanation()" class="w-full sm:w-auto flex items-center justify-center gap-3 px-6 sm:px-8 py-4 rounded-2xl bg-gradient-to-r from-cyanElectric to-blue-500 text-space font-display font-extrabold text-sm sm:text-lg tracking-wide shadow-cyan-glow hover:brightness-110 transition active:scale-95">
-                            <i data-lucide="eye" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+                        <button onclick="revealAnswerAndExplanation()" class="flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyanElectric to-blue-500 text-space font-display font-extrabold text-sm sm:text-base tracking-wide shadow-cyan-glow hover:brightness-110 transition active:scale-95">
+                            <i data-lucide="eye" class="w-5 h-5"></i>
                             <span>Tampilkan Jawaban & Pembahasan</span>
                         </button>
                     </div>
 
                     <!-- Answer & Scoring Section -->
-                    <div id="answer-scoring-panel" class="hidden space-y-4 sm:space-y-5 pt-2 border-t border-slate-800 modal-animate">
+                    <div id="answer-scoring-panel" class="hidden space-y-4 pt-2 border-t border-slate-800 modal-animate">
                         <div class="rounded-2xl bg-emerald-950/50 border-2 border-emerald-400 p-4 sm:p-5">
                             <div class="flex items-center gap-2 text-emerald-400 font-display font-bold text-xs sm:text-sm uppercase tracking-wider mb-1">
                                 <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                                 <span>Kunci Jawaban & Pembahasan:</span>
                             </div>
-                            <div id="revealed-answer-text" class="text-lg sm:text-2xl font-black text-white mb-2">
-                            </div>
-                            <p id="revealed-explanation-text" class="text-slate-200 text-sm sm:text-base leading-relaxed">
-                            </p>
+                            <div id="revealed-answer-text" class="text-lg sm:text-2xl font-black text-white mb-1.5"></div>
+                            <p id="revealed-explanation-text" class="text-slate-200 text-sm sm:text-base leading-relaxed"></p>
                         </div>
 
                         <div class="bg-space/90 border border-cyanElectric/40 rounded-2xl p-4 sm:p-5">
                             <h4 id="award-instruction-title" class="font-display text-xs sm:text-base font-bold text-cyanElectric uppercase tracking-wider mb-3">
                                 Pilih Tim / Peserta yang Menjawab Benar (+Poin):
                             </h4>
-                            <div id="award-buttons-grid" class="flex flex-wrap gap-2.5 sm:gap-3">
-                            </div>
+                            <div id="award-buttons-grid" class="flex flex-wrap gap-2.5 sm:gap-3"></div>
                         </div>
                     </div>
 
@@ -802,22 +753,20 @@ Kirana</textarea>
                 <i data-lucide="sparkles" class="w-4 h-4"></i>
                 <span>GRAND FINALE RESULTS</span>
             </div>
-            <h1 class="font-display text-2xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyanElectric via-white to-goldChamp tracking-wider">
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyanElectric via-white to-goldChamp tracking-wider">
                 HALL OF CHAMPIONS
             </h1>
         </div>
 
-        <div id="podium-stage" class="relative z-10 w-full max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-6 items-end my-6 sm:my-8 px-2">
-        </div>
+        <div id="podium-stage" class="relative z-10 w-full max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-6 items-end my-8 px-2"></div>
 
-        <div class="relative z-10 w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-4 glass-panel rounded-3xl p-4 sm:p-5">
-            <div id="other-ranks-summary" class="text-sm text-slate-300 text-center sm:text-left">
-            </div>
-            <div class="flex flex-wrap justify-center gap-3 shrink-0 w-full sm:w-auto">
-                <button onclick="closePodiumToArena()" class="flex-1 sm:flex-initial px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm transition active:scale-95">
+        <div class="relative z-10 w-full max-w-4xl flex flex-col sm:flex-row items-center justify-between gap-4 glass-panel rounded-3xl p-5">
+            <div id="other-ranks-summary" class="text-sm text-slate-300 text-center sm:text-left"></div>
+            <div class="flex flex-wrap justify-center gap-3 shrink-0">
+                <button onclick="closePodiumToArena()" class="px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm transition active:scale-95">
                     Kembali ke Papan
                 </button>
-                <button onclick="resetAndBackToSetup()" class="flex-1 sm:flex-initial px-5 py-3.5 rounded-2xl bg-gradient-to-r from-cyanElectric to-goldChamp text-space font-display font-black text-sm tracking-wider shadow-cyan-glow hover:brightness-110 transition active:scale-95">
+                <button onclick="resetAndBackToSetup()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyanElectric to-goldChamp text-space font-display font-black text-sm tracking-wider shadow-cyan-glow hover:brightness-110 transition active:scale-95">
                     Main Lagi (Reset)
                 </button>
             </div>
@@ -837,9 +786,8 @@ Kirana</textarea>
     </div>
 
     <!-- GEMINI AI QUESTION GENERATOR MODAL -->
-    <div id="ai-generator-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-space/92 backdrop-blur-xl p-3.5 sm:p-4 overflow-y-auto">
-        <div class="glass-panel hud-corners rounded-3xl p-5 sm:p-7 max-w-2xl w-full border-2 border-purple-400/80 shadow-[0_0_40px_rgba(176,38,255,0.3)] modal-animate space-y-5 my-auto">
-            <!-- Header -->
+    <div id="ai-generator-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-space/92 backdrop-blur-xl p-3 sm:p-4 overflow-y-auto">
+        <div class="glass-panel hud-corners rounded-3xl p-5 sm:p-7 max-w-2xl w-full border-2 border-purple-400/80 shadow-[0_0_40px_rgba(176,38,255,0.3)] modal-animate space-y-5">
             <div class="flex items-center justify-between border-b border-slate-800 pb-4">
                 <div class="flex items-center gap-3">
                     <div class="w-11 h-11 rounded-2xl bg-purple-500/20 border border-purple-400 flex items-center justify-center text-purple-300">
@@ -857,18 +805,17 @@ Kirana</textarea>
 
             <!-- Multi-Select Mapel -->
             <div>
-                <div class="flex items-center justify-between gap-2 mb-2">
-                    <label class="font-display text-[11px] sm:text-xs font-bold tracking-wider text-cyanElectric uppercase">1. PILIH MATA PELAJARAN</label>
-                    <button onclick="toggleAllAiSubjects()" class="text-xs font-display font-bold text-purple-300 hover:text-white transition shrink-0">PILIH SEMUA</button>
+                <div class="flex items-center justify-between mb-2">
+                    <label class="font-display text-xs font-bold tracking-wider text-cyanElectric uppercase">1. PILIH MATA PELAJARAN (BISA > 1)</label>
+                    <button onclick="toggleAllAiSubjects()" class="text-xs font-display font-bold text-purple-300 hover:text-white transition">PILIH SEMUA</button>
                 </div>
-                <div id="ai-subject-chips" class="flex flex-wrap gap-2">
-                </div>
-                <input id="ai-custom-topic" type="text" placeholder="Atau ketik topik/mapel khusus (misal: Tata Surya, Pecahan)..."
+                <div id="ai-subject-chips" class="flex flex-wrap gap-2"></div>
+                <input id="ai-custom-topic" type="text" placeholder="Atau ketik topik/mapel khusus (opsional)..."
                     class="mt-2.5 w-full bg-space/90 border border-slate-700 focus:border-purple-400 rounded-xl px-4 py-2.5 text-sm font-semibold text-white placeholder-slate-500 outline-none">
             </div>
 
-            <!-- Total Soal & Tingkat Kesulitan / Kelas -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+            <!-- Total Soal & Jenjang -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div class="bg-space/80 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between">
                     <span class="font-display text-xs font-bold text-slate-300 uppercase">2. TOTAL SOAL</span>
                     <div class="flex items-center gap-2.5">
@@ -894,9 +841,9 @@ Kirana</textarea>
             <!-- Source Mode -->
             <div class="bg-space/80 border border-slate-800 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
                 <span class="font-display text-xs font-bold text-slate-300 uppercase">4. MODE DATA SOURCE</span>
-                <div class="flex p-1 rounded-xl bg-slate-900 border border-slate-700 w-full sm:w-auto">
-                    <button id="ai-mode-replace" onclick="setAiMergeMode('replace')" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-display font-bold text-[11px] bg-purple-500 text-white transition">GANTI SOAL</button>
-                    <button id="ai-mode-append" onclick="setAiMergeMode('append')" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-display font-bold text-[11px] text-slate-400 hover:text-white transition">GABUNG SHEETS</button>
+                <div class="flex p-1 rounded-xl bg-slate-900 border border-slate-700">
+                    <button id="ai-mode-replace" onclick="setAiMergeMode('replace')" class="px-3 py-1.5 rounded-lg font-display font-bold text-[11px] bg-purple-500 text-white transition">GANTI SOAL</button>
+                    <button id="ai-mode-append" onclick="setAiMergeMode('append')" class="px-3 py-1.5 rounded-lg font-display font-bold text-[11px] text-slate-400 hover:text-white transition">GABUNG DENGAN SHEETS</button>
                 </div>
             </div>
 
@@ -908,7 +855,7 @@ Kirana</textarea>
         </div>
     </div>
 
-    <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto z-[90] flex flex-col gap-2.5 pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-4 right-4 z-[90] flex flex-col gap-2.5 pointer-events-none max-w-[92vw]"></div>
 
     <!-- =====================================================================
          JAVASCRIPT APPLICATION LOGIC & EMBEDDED DATA
@@ -918,10 +865,17 @@ Kirana</textarea>
            0. KONFIGURASI GOOGLE APPS SCRIPT & GEMINI API KEY (TEMPEL DI SINI)
         ===================================================================== */
         const GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxZYlJftVKNHDe_N5wqLICXRZLpA4bR6HL-Mt0I_4FWIA9WyFDHzv8Ve_ZoIwtM5BOWzg/exec"; // Tempel URL Web App Google Apps Script Anda di sini
-        const GEMINI_API_KEY = "AQ.Ab8RN6IEDtN9ajFY4eQyJYyOhApeJvqvyelMpjM9ONABV2GU3Q"; // Tempel Gemini API Key Anda di sini saat deploy ke GitHub/PWA
+        const GEMINI_API_KEY = "AQ.Ab8RN6IEDtN9ajFY4eQyJYyOhApeJvqvyelMpjM9ONABV2GU3Q"; // Tempel Gemini API Key Anda di sini (mendukung key AQ... maupun AIza...)
+
+        // Register PWA Service Worker
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
 
         /* =====================================================================
-           1. STUDIO-GRADE WEB AUDIO SYNTHESIZER (Tactile Haptic + Space Delay)
+           1. PREMIUM CINEMATIC WEB AUDIO SYNTHESIZER
         ===================================================================== */
         const SoundFX = (() => {
             let ctx = null;
@@ -972,9 +926,7 @@ Kirana</textarea>
 
             function toggleMute() {
                 isMuted = !isMuted;
-                if (isMuted && isBgmPlaying) {
-                    stopBGM();
-                }
+                if (isMuted && isBgmPlaying) stopBGM();
                 document.querySelectorAll('.mute-label').forEach(el => {
                     el.textContent = isMuted ? 'SFX OFF' : 'SFX ON';
                 });
@@ -1052,7 +1004,6 @@ Kirana</textarea>
                 });
             }
 
-            // Ultra-Crisp Haptic Micro-Transient + Warm Sub-Pulse
             function playClick() {
                 if (isMuted) return;
                 try {
@@ -1306,7 +1257,7 @@ Kirana</textarea>
 
 
         /* =====================================================================
-           2. EMBEDDED FALLBACK DATA (25 Soal Kelas 3 SD - Struktur Google Sheets)
+           2. EMBEDDED FALLBACK DATA (25 Soal Kelas 3 SD)
         ===================================================================== */
         const EMBEDDED_QUESTIONS = [
             {
@@ -1366,7 +1317,7 @@ Kirana</textarea>
                 Opsi_B: "",
                 Opsi_C: "",
                 Opsi_D: "",
-                Jawaban_Benar: "60 meter",
+                Jawaban_Benar: "60 meter / 60",
                 Pembahasan: "Keliling persegi = 4 × sisi = 4 × 15 meter = 60 meter."
             },
             {
@@ -1441,7 +1392,7 @@ Kirana</textarea>
                 Opsi_B: "",
                 Opsi_C: "",
                 Opsi_D: "",
-                Jawaban_Benar: "Kalimat Perintah / Kalimat Seru",
+                Jawaban_Benar: "Kalimat Perintah / Perintah / Kalimat Seru",
                 Pembahasan: "Kalimat yang meminta seseorang melakukan sesuatu dan diakhiri tanda seru (!) disebut kalimat perintah."
             },
             {
@@ -1688,7 +1639,7 @@ Kirana</textarea>
 
 
         /* =====================================================================
-           3. GLOBAL APPLICATION STATE
+           3. GLOBAL APPLICATION STATE (1–12 TEAMS + SOLO SUPPORT)
         ===================================================================== */
         const DEFAULT_TEAMS = [
             "Tim Alpha",
@@ -1706,18 +1657,18 @@ Kirana</textarea>
         ];
 
         const TEAM_COLORS = [
-            "#00F0FF",
-            "#FFD700",
-            "#B026FF",
-            "#05FFA1",
-            "#FF2A6D",
-            "#FF9E00",
-            "#38BDF8",
-            "#F472B6",
-            "#A3E635",
-            "#FB7185",
-            "#C084FC",
-            "#2DD4BF"
+            "#00F0FF", // Cyan
+            "#FFD700", // Gold
+            "#B026FF", // Purple
+            "#05FFA1", // Emerald
+            "#FF2A6D", // Rose
+            "#FF9E00", // Orange
+            "#38BDF8", // Sky
+            "#F472B6", // Pink
+            "#A3E635", // Lime
+            "#818CF8", // Indigo
+            "#2DD4BF", // Teal
+            "#FB7185"  // Coral
         ];
 
         const State = {
@@ -1751,19 +1702,14 @@ Kirana</textarea>
             renderTeamInputs();
 
             const indivArea = document.getElementById('indiv-names-textarea');
-            if (indivArea) {
-                indivArea.addEventListener('input', updateIndivCountBadge);
-                updateIndivCountBadge();
-            }
+            indivArea.addEventListener('input', updateIndivCountBadge);
+            updateIndivCountBadge();
 
-            if (window.lucide) {
-                lucide.createIcons();
-            }
+            lucide.createIcons();
         });
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
-            if (!container) return;
             const toast = document.createElement('div');
             
             const styles = {
@@ -1778,20 +1724,20 @@ Kirana</textarea>
                 error: 'alert-circle'
             };
 
-            toast.className = `pointer-events-auto flex items-center gap-3 px-5 py-3.5 rounded-2xl border-2 ${styles[type] || styles.info} modal-animate max-w-md`;
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border-2 ${styles[type] || styles.info} modal-animate max-w-md`;
             toast.innerHTML = `
                 <i data-lucide="${icons[type] || 'info'}" class="w-5 h-5 shrink-0"></i>
-                <span class="font-semibold text-sm">${message}</span>
+                <span class="font-semibold text-xs sm:text-sm">${message}</span>
             `;
             container.appendChild(toast);
-            if (window.lucide) lucide.createIcons();
+            lucide.createIcons();
 
             setTimeout(() => {
                 toast.style.opacity = '0';
                 toast.style.transform = 'translateX(20px)';
                 toast.style.transition = 'all 0.3s ease';
                 setTimeout(() => toast.remove(), 300);
-            }, 3400);
+            }, 4200);
         }
 
         function showCustomConfirm(title, message, onConfirm) {
@@ -1837,13 +1783,12 @@ Kirana</textarea>
             SoundFX.playClick();
             const urlInput = GAS_WEBAPP_URL.trim();
             if (!urlInput) {
-                showToast('Isi GAS_WEBAPP_URL di dalam script terlebih dahulu.', 'error');
+                showToast('Tempel URL Web App di variabel GAS_WEBAPP_URL pada index.html.', 'error');
                 return;
             }
 
             const syncIcon = document.getElementById('sync-icon');
-            if (syncIcon) syncIcon.classList.add('animate-spin');
-
+            syncIcon.classList.add('animate-spin');
             updateDataStatus('SYNCING DATA CORE...', State.allQuestions.length, true);
 
             try {
@@ -1880,7 +1825,7 @@ Kirana</textarea>
                 updateDataStatus('SYNC FAILED // CHECK URL', State.allQuestions.length, false);
                 showToast('Gagal sync Google Sheets. Cek URL Web App.', 'error');
             } finally {
-                if (syncIcon) syncIcon.classList.remove('animate-spin');
+                syncIcon.classList.remove('animate-spin');
             }
         }
 
@@ -1913,7 +1858,7 @@ Kirana</textarea>
             const modal = document.getElementById('system-settings-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            if (window.lucide) lucide.createIcons();
+            lucide.createIcons();
         }
 
         function closeSystemSettingsModal() {
@@ -1926,7 +1871,6 @@ Kirana</textarea>
         function populateFilters() {
             const subjectSelect = document.getElementById('filter-subject');
             const roundSelect = document.getElementById('filter-round');
-            if (!subjectSelect || !roundSelect) return;
 
             const subjects = [...new Set(State.allQuestions.map(q => q.Mata_Pelajaran))];
             const rounds = [...new Set(State.allQuestions.map(q => q.Babak))];
@@ -1985,9 +1929,9 @@ Kirana</textarea>
                 const val = State.teamNames[i] || DEFAULT_TEAMS[i] || `Tim ${i + 1}`;
                 html += `
                     <div class="flex items-center gap-3 bg-space/90 border border-slate-700 focus-within:border-cyanElectric rounded-2xl px-3.5 py-2.5">
-                        <span class="w-4 h-4 rounded-full shrink-0" style="background-color: ${color}; box-shadow: 0 0 10px ${color};"></span>
+                        <span class="w-3.5 h-3.5 rounded-full shrink-0" style="background-color: ${color}; box-shadow: 0 0 10px ${color};"></span>
                         <input id="team-name-input-${i}" type="text" value="${val}" placeholder="Nama Tim ${i + 1}"
-                            class="w-full bg-transparent text-white font-bold text-base outline-none">
+                            class="w-full bg-transparent text-white font-bold text-sm sm:text-base outline-none">
                     </div>
                 `;
             }
@@ -2018,12 +1962,12 @@ Kirana</textarea>
 
         function updateIndivCountBadge() {
             const names = parseIndividualNames();
-            document.getElementById('indiv-count-badge').textContent = `${names.length} / 15 SISWA`;
+            document.getElementById('indiv-count-badge').textContent = `${names.length} / 15 PESERTA`;
         }
 
 
         /* =====================================================================
-           4B. GEMINI AI QUESTION GENERATOR (MULTI-MAPEL & STRUCTURED JSON)
+           4B. GEMINI AI QUESTION GENERATOR (SUPPORTS AQ... & AIza... KEYS)
         ===================================================================== */
         const AI_AVAILABLE_SUBJECTS = [
             "Matematika",
@@ -2108,29 +2052,40 @@ Kirana</textarea>
             const repBtn = document.getElementById('ai-mode-replace');
             const appBtn = document.getElementById('ai-mode-append');
             if (mode === 'replace') {
-                repBtn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-display font-bold text-[11px] bg-purple-500 text-white transition';
-                appBtn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-display font-bold text-[11px] text-slate-400 hover:text-white transition';
+                repBtn.className = 'px-3 py-1.5 rounded-lg font-display font-bold text-[11px] bg-purple-500 text-white transition';
+                appBtn.className = 'px-3 py-1.5 rounded-lg font-display font-bold text-[11px] text-slate-400 hover:text-white transition';
             } else {
-                appBtn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-display font-bold text-[11px] bg-cyanElectric text-space transition';
-                repBtn.className = 'flex-1 sm:flex-initial px-3 py-1.5 rounded-lg font-display font-bold text-[11px] text-slate-400 hover:text-white transition';
+                appBtn.className = 'px-3 py-1.5 rounded-lg font-display font-bold text-[11px] bg-cyanElectric text-space transition';
+                repBtn.className = 'px-3 py-1.5 rounded-lg font-display font-bold text-[11px] text-slate-400 hover:text-white transition';
             }
         }
 
-        async function fetchGeminiWithBackoff(url, payload, retries = 4) {
+        async function fetchGeminiWithBackoff(url, apiKey, payload, retries = 2) {
             let delay = 1000;
+            const headers = { 'Content-Type': 'application/json' };
+            if (apiKey) headers['x-goog-api-key'] = apiKey;
+
             for (let attempt = 0; attempt <= retries; attempt++) {
                 const res = await fetch(url, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers,
                     body: JSON.stringify(payload)
                 });
                 if (res.ok) return await res.json();
+                let errDetail = '';
+                try {
+                    const errJson = await res.json();
+                    errDetail = errJson?.error?.message || '';
+                } catch (_) {}
+
                 if ((res.status === 429 || res.status >= 500) && attempt < retries) {
                     await new Promise(r => setTimeout(r, delay));
                     delay *= 2;
                     continue;
                 }
-                throw new Error(`Gemini API HTTP ${res.status}`);
+                const err = new Error(errDetail || `HTTP ${res.status}`);
+                err.status = res.status;
+                throw err;
             }
         }
 
@@ -2195,8 +2150,29 @@ Aturan wajib:
 
             try {
                 const apiKey = GEMINI_API_KEY.trim();
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-                const result = await fetchGeminiWithBackoff(apiUrl, payload);
+                const endpoints = [
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`,
+                    `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent`,
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent`
+                ];
+
+                let result = null;
+                let lastError = null;
+
+                for (const apiUrl of endpoints) {
+                    try {
+                        result = await fetchGeminiWithBackoff(apiUrl, apiKey, payload);
+                        if (result) break;
+                    } catch (e) {
+                        lastError = e;
+                        if ([400, 401, 403, 404].includes(e.status)) continue;
+                        throw e;
+                    }
+                }
+
+                if (!result) {
+                    throw lastError || new Error('Semua endpoint Gemini gagal merespons.');
+                }
 
                 const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
                 if (!rawJson) throw new Error('Respon AI kosong.');
@@ -2240,9 +2216,10 @@ Aturan wajib:
                 AiGenState.isGenerating = false;
                 closeAiGeneratorModal();
             } catch (err) {
-                console.error(err);
+                console.error('Gemini Generate Error:', err);
                 SoundFX.playWrong();
-                showToast('Gagal generate soal AI. Pastikan koneksi internet / API Key aktif.', 'error');
+                const msg = err?.message ? `Gagal: ${err.message}` : 'Gagal generate soal AI. Cek API Key Anda.';
+                showToast(msg, 'error');
             } finally {
                 AiGenState.isGenerating = false;
                 btn.disabled = false;
@@ -2316,7 +2293,6 @@ Aturan wajib:
 
         function renderQuizBoard() {
             const container = document.getElementById('quiz-board-container');
-            
             const subjects = [...new Set(State.activeQuestions.map(q => q.Mata_Pelajaran))];
             const colCount = subjects.length;
 
@@ -2374,8 +2350,8 @@ Aturan wajib:
                             pointColor = 'text-goldChamp';
                             badgeHtml = `<span class="px-2 py-0.5 rounded-md bg-goldChamp/20 border border-goldChamp/60 text-goldChamp font-display text-[10px] font-bold tracking-widest uppercase">BIDDING</span>`;
                         } else if (isIsian) {
-                            borderExtra = 'border-emerald-400/55';
-                            badgeHtml = `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-display text-[10px] font-bold tracking-widest uppercase">INPUT</span>`;
+                            borderExtra = 'border-emerald-400/50';
+                            badgeHtml = `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-display text-[10px] font-bold tracking-widest uppercase">ISIAN</span>`;
                         } else {
                             badgeHtml = `<span class="font-display text-[10px] text-slate-400 tracking-wider uppercase truncate max-w-[90%]">${q.Babak}</span>`;
                         }
@@ -2459,7 +2435,7 @@ Aturan wajib:
 
 
         /* =====================================================================
-           6. QUESTION MODAL FLOW (BIDDING -> MEMORY -> QUESTION / ISIAN -> SCORING)
+           6. QUESTION MODAL FLOW & ON-SCREEN TOUCH KEYBOARD
         ===================================================================== */
         function openQuestionCard(questionId) {
             const q = State.activeQuestions.find(item => item.ID === questionId);
@@ -2500,7 +2476,6 @@ Aturan wajib:
             lucide.createIcons();
         }
 
-        // --- PHASE A: BIDDING ---
         function startBiddingPhase(q) {
             const phase = document.getElementById('phase-bidding');
             phase.classList.remove('hidden');
@@ -2556,7 +2531,6 @@ Aturan wajib:
             }
         }
 
-        // --- PHASE B: MEMORY BLITZ (12 Seconds) ---
         function startMemoryPhase(q) {
             const phase = document.getElementById('phase-memory');
             phase.classList.remove('hidden');
@@ -2596,7 +2570,6 @@ Aturan wajib:
             startStandardQuestionPhase(State.currentQuestion);
         }
 
-        // --- PHASE C: QUESTION, OPTIONS & ON-SCREEN ISIAN KEYBOARD ---
         function startStandardQuestionPhase(q) {
             const phase = document.getElementById('phase-question');
             phase.classList.remove('hidden');
@@ -2608,24 +2581,18 @@ Aturan wajib:
             document.getElementById('answer-scoring-panel').classList.add('hidden');
 
             const optionsGrid = document.getElementById('options-grid');
-            const isianPanel = document.getElementById('isian-input-panel');
+            const isianContainer = document.getElementById('isian-input-container');
             const isianInput = document.getElementById('isian-answer-input');
-            const isianFeedback = document.getElementById('isian-feedback-banner');
             const hasOptions = q.Opsi_A || q.Opsi_B || q.Opsi_C || q.Opsi_D;
-
-            // Reset Isian Input & Feedback
-            isianInput.value = '';
-            isianInput.disabled = false;
-            isianFeedback.classList.add('hidden');
-            isianFeedback.innerHTML = '';
 
             if (q.Tipe_Soal.toLowerCase() === 'isian' || !hasOptions) {
                 optionsGrid.classList.add('hidden');
-                isianPanel.classList.remove('hidden');
-                isianPanel.classList.add('flex');
+                isianContainer.classList.remove('hidden');
+                isianInput.value = '';
+                isianInput.disabled = false;
+                isianInput.className = 'flex-1 bg-slate-900 border-2 border-slate-700 focus:border-cyanElectric rounded-2xl px-4 py-3.5 text-lg sm:text-2xl font-display font-bold text-cyanElectric placeholder-slate-500 outline-none';
             } else {
-                isianPanel.classList.add('hidden');
-                isianPanel.classList.remove('flex');
+                isianContainer.classList.add('hidden');
                 optionsGrid.classList.remove('hidden');
                 ['A', 'B', 'C', 'D'].forEach(letter => {
                     const btn = document.getElementById(`opt-btn-${letter}`);
@@ -2636,9 +2603,10 @@ Aturan wajib:
             }
 
             resetQuestionTimer();
+            lucide.createIcons();
         }
 
-        // Virtual Touch Keyboard Handlers (Untuk TV Touchscreen)
+        // Virtual On-Screen Keyboard Functions (TV Touchscreen)
         function vkPress(char) {
             if (State.isAnswerRevealed) return;
             SoundFX.playClick();
@@ -2656,54 +2624,39 @@ Aturan wajib:
         function vkClear() {
             if (State.isAnswerRevealed) return;
             SoundFX.playClick();
-            const input = document.getElementById('isian-answer-input');
-            input.value = '';
+            document.getElementById('isian-answer-input').value = '';
         }
 
-        function normalizeAnswerText(str) {
-            return String(str || '')
-                .toLowerCase()
-                .replace(/[^a-z0-9\s]/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-        }
-
-        function checkIsianAnswer() {
+        function submitIsianAnswer() {
             if (State.isAnswerRevealed) return;
             const input = document.getElementById('isian-answer-input');
-            const userVal = input.value.trim();
-
-            if (!userVal) {
-                SoundFX.playClick();
-                showToast('Ketik jawaban terlebih dahulu menggunakan keyboard layar!', 'info');
+            const userAns = input.value.trim();
+            if (!userAns) {
+                showToast('Ketik jawaban terlebih dahulu!', 'info');
                 return;
             }
 
-            const rawCorrect = State.currentQuestion.Jawaban_Benar || '';
-            // Support multiple accepted variants separated by "/" or "|"
-            const variants = rawCorrect.split(/[\/|]+/).map(v => normalizeAnswerText(v)).filter(Boolean);
-            const userNorm = normalizeAnswerText(userVal);
+            const normalize = (str) => str.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+            const userNorm = normalize(userAns);
+            const rawCorrect = State.currentQuestion.Jawaban_Benar;
+            const acceptedList = rawCorrect.split('/').map(s => normalize(s)).filter(Boolean);
 
-            // Smart check: exact match or numeric core match (e.g. "60" matches "60 meter")
-            const isMatch = variants.some(ans => {
-                if (userNorm === ans) return true;
-                const ansFirstToken = ans.split(' ')[0];
-                if (/^\d+$/.test(ansFirstToken) && userNorm === ansFirstToken) return true;
+            const isCorrect = acceptedList.some(ans => {
+                if (ans === userNorm) return true;
+                const ansNum = ans.match(/^\d+/);
+                if (ansNum && ansNum[0] === userNorm) return true;
                 return false;
             });
 
             input.disabled = true;
-            const feedback = document.getElementById('isian-feedback-banner');
-            feedback.classList.remove('hidden');
-
-            if (isMatch) {
+            if (isCorrect) {
                 SoundFX.playCorrect();
-                feedback.className = 'rounded-2xl px-4 py-3 font-bold text-sm sm:text-base flex items-center gap-2.5 bg-emerald-500/20 border border-emerald-400 text-emerald-300';
-                feedback.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 shrink-0"></i><span>JAWABAN TEPAT! ("${userVal}")</span>`;
+                input.className = 'flex-1 bg-emerald-950/70 border-2 border-emerald-400 rounded-2xl px-4 py-3.5 text-lg sm:text-2xl font-display font-bold text-emerald-300 outline-none';
+                showToast(`TEPAT SEKALI! Jawaban "${userAns}" BENAR!`, 'success');
             } else {
                 SoundFX.playWrong();
-                feedback.className = 'rounded-2xl px-4 py-3 font-bold text-sm sm:text-base flex items-center gap-2.5 bg-rose-500/20 border border-rose-500 text-rose-300';
-                feedback.innerHTML = `<i data-lucide="x-circle" class="w-5 h-5 shrink-0"></i><span>KURANG TEPAT! Jawaban input: "${userVal}"</span>`;
+                input.className = 'flex-1 bg-rose-950/70 border-2 border-rose-500 rounded-2xl px-4 py-3.5 text-lg sm:text-2xl font-display font-bold text-rose-300 outline-none';
+                showToast(`Jawaban "${userAns}" kurang tepat.`, 'error');
             }
 
             revealAnswerAndExplanation(true);
@@ -2754,10 +2707,10 @@ Aturan wajib:
             const label = document.getElementById('timer-toggle-text');
             if (State.isTimerPaused) {
                 icon.setAttribute('data-lucide', 'play');
-                label.textContent = 'Lanjut';
+                label.textContent = 'Lanjutkan Timer';
             } else {
                 icon.setAttribute('data-lucide', 'pause');
-                label.textContent = 'Pause';
+                label.textContent = 'Pause Timer';
             }
             lucide.createIcons();
         }
@@ -2817,11 +2770,11 @@ Aturan wajib:
                 const { playerName, wager } = State.activeBidding;
                 title.textContent = `Hasil Taruhan (${playerName} — ${wager} Poin):`;
                 grid.innerHTML = `
-                    <button onclick="resolveBiddingOutcome(true)" class="flex items-center gap-2 px-6 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-space font-display font-black text-sm sm:text-base transition active:scale-95">
+                    <button onclick="resolveBiddingOutcome(true)" class="flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-space font-display font-black text-sm sm:text-base transition active:scale-95">
                         <i data-lucide="check" class="w-5 h-5"></i>
                         <span>${playerName} BENAR (+${wager} Poin)</span>
                     </button>
-                    <button onclick="resolveBiddingOutcome(false)" class="flex items-center gap-2 px-6 py-4 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-display font-black text-sm sm:text-base transition active:scale-95">
+                    <button onclick="resolveBiddingOutcome(false)" class="flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-display font-black text-sm sm:text-base transition active:scale-95">
                         <i data-lucide="x" class="w-5 h-5"></i>
                         <span>${playerName} SALAH (-${wager} Poin)</span>
                     </button>
@@ -2833,7 +2786,7 @@ Aturan wajib:
             title.textContent = `Pilih Tim / Peserta yang Menjawab Benar (+${pts} Poin):`;
 
             let html = State.players.map(p => `
-                <button onclick="awardPointsToPlayer('${p.id}')" class="flex items-center gap-2.5 px-4 sm:px-5 py-3.5 rounded-2xl bg-slate-800 hover:bg-cyanElectric hover:text-space border border-cyanElectric/50 text-white font-bold text-sm sm:text-base transition active:scale-95">
+                <button onclick="awardPointsToPlayer('${p.id}')" class="flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-slate-800 hover:bg-cyanElectric hover:text-space border border-cyanElectric/50 text-white font-bold text-sm sm:text-base transition active:scale-95">
                     <span class="w-3 h-3 rounded-full" style="background-color: ${p.color}"></span>
                     <span>${p.name}</span>
                     <span class="font-display text-xs opacity-80">+${pts}</span>
@@ -2841,7 +2794,7 @@ Aturan wajib:
             `).join('');
 
             html += `
-                <button onclick="awardPointsToPlayer(null)" class="flex items-center gap-2 px-4 sm:px-5 py-3.5 rounded-2xl bg-slate-900 hover:bg-rose-500/20 border border-slate-600 hover:border-rose-500 text-slate-300 hover:text-rose-300 font-bold text-sm sm:text-base transition active:scale-95">
+                <button onclick="awardPointsToPlayer(null)" class="flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl bg-slate-900 hover:bg-rose-500/20 border border-slate-600 hover:border-rose-500 text-slate-300 hover:text-rose-300 font-bold text-sm sm:text-base transition active:scale-95">
                     <i data-lucide="slash" class="w-4 h-4"></i>
                     <span>Tidak Ada yang Benar</span>
                 </button>
@@ -2966,7 +2919,6 @@ Aturan wajib:
 
             const stage = document.getElementById('podium-stage');
             stage.innerHTML = `
-                <!-- 2ND PLACE -->
                 <div class="order-2 md:order-1 flex flex-col items-center">
                     ${second ? `
                         <div class="text-center mb-3">
@@ -2980,7 +2932,6 @@ Aturan wajib:
                     ` : ''}
                 </div>
 
-                <!-- 1ST PLACE (CHAMPION) -->
                 <div class="order-1 md:order-2 flex flex-col items-center">
                     ${first ? `
                         <div class="text-center mb-4 animate-float">
@@ -2997,7 +2948,6 @@ Aturan wajib:
                     ` : ''}
                 </div>
 
-                <!-- 3RD PLACE -->
                 <div class="order-3 flex flex-col items-center">
                     ${third ? `
                         <div class="text-center mb-3">
@@ -3044,7 +2994,7 @@ Aturan wajib:
         }
 
         /* =====================================================================
-           8. NEON CONFETTI PARTICLE ENGINE (For Grand Finale Podium)
+           8. NEON CONFETTI PARTICLE ENGINE
         ===================================================================== */
         let confettiAnimId = null;
 
@@ -3099,17 +3049,6 @@ Aturan wajib:
                 cancelAnimationFrame(confettiAnimId);
                 confettiAnimId = null;
             }
-        }
-
-        /* =====================================================================
-           9. PWA SERVICE WORKER REGISTRATION (GitHub Pages Ready)
-        ===================================================================== */
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {
-                    // Ignored when running in preview sandbox without sw.js
-                });
-            });
         }
     </script>
 </body>
